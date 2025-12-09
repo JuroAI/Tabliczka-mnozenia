@@ -1,0 +1,218 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 600px;
+    width: 100%;
+}
+h1 {
+    color: #0066cc;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.game-setup, .game-play {
+    margin-bottom: 20px;
+}
+.difficulty-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.btn-start {
+    background-color: #0066cc;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+}
+.btn-check {
+    background-color: #0066cc;
+    color: white;
+    padding: 10px 20px;
+}
+.btn-end {
+    background-color: #e0e0e0;
+    color: #333;
+    width: 100%;
+}
+.btn-easy {
+    background-color: #4CAF50;
+    color: white;
+}
+.btn-medium {
+    background-color: #FFC107;
+    color: white;
+}
+.btn-hard {
+    background-color: #F44336;
+    color: white;
+}
+.btn-inactive {
+    background-color: #e0e0e0;
+    color: #333;
+}
+.equation {
+    font-size: 32px;
+    font-weight: bold;
+    color: #0066cc;
+    text-align: center;
+    margin: 20px 0;
+}
+.answer-input {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+input[type="number"] {
+    width: 80px;
+    height: 40px;
+    font-size: 24px;
+    text-align: center;
+    border: 2px solid #0066cc;
+    border-radius: 5px;
+}
+.feedback {
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.feedback-correct {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+.feedback-incorrect {
+    background-color: #ffebee;
+    color: #c62828;
+}
+.score {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.remaining {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #444;
+}
+.footer {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-top: 20px;
+}
+.hidden {
+    display: none;
+}
+.streak-counter {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: fall 3s linear forwards;
+    z-index: 1000;
+}
+@keyframes fall {
+    0% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+.mode-select {
+    margin: 10px 0;
+    font-size: 14px;
+}
+.mode-select span {
+    font-weight: bold;
+    margin-right: 8px;
+}
+.mode-select label {
+    margin-right: 10px;
+}
+.test-config {
+    margin: 10px 0;
+    font-size: 14px;
+}
+.test-config input {
+    width: 70px;
+    margin-left: 5px;
+}
+.tables-config {
+    margin: 12px 0;
+    font-size: 14px;
+}
+.tables-config-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+.tables-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+}
+.tables-list label {
+    font-size: 13px;
+}
+.tables-actions {
+    margin-top: 6px;
+    font-size: 12px;
+}
+.tables-actions button {
+    font-size: 11px;
+    padding: 4px 8px;
+    margin-right: 4px;
+}
+.last-test-summary {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #333;
+}
+.stats, .history {
+    margin-top: 15px;
+    font-size: 13px;
+}
+.stats p {
+    margin: 2px 0;
+}
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+}
+.history-table th,
+.history-table td {
+    border-bottom: 1px solid #eee;
+    padding: 3px 2px;
+    font-size: 12px;
+    text-align: left;
+}

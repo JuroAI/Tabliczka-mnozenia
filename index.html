@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabliczka Mnożenia</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0066cc">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Tabliczka Mnożenia</h1>
+
+    <div id="gameSetup" class="game-setup">
+        <p><strong>Wybierz poziom trudności:</strong></p>
+        <div class="difficulty-buttons">
+            <button id="easyBtn" class="btn-easy">Łatwy (1–5)</button>
+            <button id="mediumBtn" class="btn-inactive">Średni (1–10)</button>
+            <button id="hardBtn" class="btn-inactive">Trudny (1–12)</button>
+        </div>
+
+        <div class="mode-select">
+            <span>Tryb:</span>
+            <label>
+                <input type="radio" name="mode" value="learning" checked> Uczenie
+            </label>
+            <label>
+                <input type="radio" name="mode" value="test"> Sprawdzian
+            </label>
+        </div>
+
+        <div class="test-config">
+            <label for="testQuestionCount">Liczba pytań w sprawdzianie (5–50):</label>
+            <input type="number" id="testQuestionCount" min="5" max="50" step="5" value="10">
+        </div>
+
+        <div class="tables-config">
+            <div class="tables-config-title">Wybierz tabliczki mnożenia (dotyczy obu trybów):</div>
+            <div class="tables-list">
+                <label><input type="checkbox" class="table-checkbox" value="1"> 1</label>
+                <label><input type="checkbox" class="table-checkbox" value="2"> 2</label>
+                <label><input type="checkbox" class="table-checkbox" value="3"> 3</label>
+                <label><input type="checkbox" class="table-checkbox" value="4"> 4</label>
+                <label><input type="checkbox" class="table-checkbox" value="5"> 5</label>
+                <label><input type="checkbox" class="table-checkbox" value="6"> 6</label>
+                <label><input type="checkbox" class="table-checkbox" value="7"> 7</label>
+                <label><input type="checkbox" class="table-checkbox" value="8"> 8</label>
+                <label><input type="checkbox" class="table-checkbox" value="9"> 9</label>
+                <label><input type="checkbox" class="table-checkbox" value="10"> 10</label>
+                <label><input type="checkbox" class="table-checkbox" value="11"> 11</label>
+                <label><input type="checkbox" class="table-checkbox" value="12"> 12</label>
+            </div>
+            <div class="tables-actions">
+                <button type="button" id="tablesSelectAll">Zaznacz 1–12</button>
+                <button type="button" id="tablesClear">Wyczyść</button>
+                <button type="button" id="tablesDefaultForLevel">Domyślnie dla poziomu</button>
+            </div>
+        </div>
+
+        <button id="startBtn" class="btn-start">Rozpocznij grę!</button>
+
+        <p id="lastTestSummary" class="last-test-summary hidden"></p>
+
+        <div id="statsBox" class="stats hidden">
+            <h3>Statystyki sprawdzianów</h3>
+            <p>Łącznie sprawdzianów: <span id="totalTests">0</span></p>
+            <p>Najlepszy wynik (wszystkie poziomy): <span id="bestScore">-</span></p>
+            <p>Średni wynik (wszystkie poziomy): <span id="avgScore">-</span></p>
+            <p><strong>Łatwy:</strong> testów: <span id="easyTests">0</span>,
+                śr. wynik: <span id="easyAvg">-</span></p>
+            <p><strong>Średni:</strong> testów: <span id="mediumTests">0</span>,
+                śr. wynik: <span id="mediumAvg">-</span></p>
+            <p><strong>Trudny:</strong> testów: <span id="hardTests">0</span>,
+                śr. wynik: <span id="hardAvg">-</span></p>
+        </div>
+
+        <div id="historyBox" class="history hidden">
+            <h3>Historia ostatnich sprawdzianów</h3>
+            <table class="history-table">
+                <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Poziom</th>
+                    <th>Wynik</th>
+                    <th>Śr. czas</th>
+                </tr>
+                </thead>
+                <tbody id="historyBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="gamePlay" class="game-play hidden">
+        <div class="score">Wynik: <span id="scoreValue">0</span></div>
+        <div class="remaining hidden" id="remainingBox">
+            Pozostałe pytania: <span id="remainingValue">0</span>
+        </div>
+        <div class="streak-counter">Seria poprawnych: <span id="streakValue">0</span></div>
+
+        <div class="equation">
+            <span id="firstNumber">2</span> × <span id="secondNumber">3</span> = ?
+        </div>
+
+        <div class="answer-input">
+            <input type="number" id="answerInput" min="0">
+        </div>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button id="checkBtn" class="btn-check">Sprawdź</button>
+        </div>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <button id="endBtn" class="btn-end">Zakończ grę</button>
+    </div>
+
+    <div class="footer">
+        <p>Ćwicz tabliczkę mnożenia regularnie, aby stać się mistrzem matematyki!</p>
+    </div>
+</div>
+
+<!-- JS gry -->
+<script src="game.js"></script>
+</body>
+</html>
